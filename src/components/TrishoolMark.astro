@@ -1,0 +1,60 @@
+---
+interface Props {
+  size?: number;
+  color?: string;
+  class?: string;
+  variant?: 'full' | 'favicon';
+}
+
+const { size = 32, color = 'currentColor', class: className = '', variant = 'full' } = Astro.props;
+---
+
+{variant === 'full' ? (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 64 64"
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    stroke={color}
+    stroke-width="3"
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+    stroke-miterlimit="2"
+    role="img"
+    aria-label="Trishool Labs"
+    class={className}
+  >
+    <title>Trishool Labs</title>
+    <circle cx="8" cy="8" r="2.5" fill={color} stroke="none" />
+    <circle cx="32" cy="4" r="2.5" fill={color} stroke="none" />
+    <circle cx="56" cy="8" r="2.5" fill={color} stroke="none" />
+    <path d="M 8 8 L 28 42" />
+    <path d="M 32 4 V 42" />
+    <path d="M 56 8 L 36 42" />
+    <circle cx="32" cy="46" r="5" stroke={color} stroke-width="2" fill="none" />
+    <circle cx="32" cy="46" r="2" fill={color} stroke="none" />
+  </svg>
+) : (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 64 64"
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    stroke={color}
+    stroke-width="4"
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+    stroke-miterlimit="2"
+    role="img"
+    aria-label="Trishool Labs"
+    class={className}
+  >
+    <title>Trishool Labs</title>
+    <path d="M 8 8 L 28 42" />
+    <path d="M 32 4 V 42" />
+    <path d="M 56 8 L 36 42" />
+    <circle cx="32" cy="46" r="6" fill={color} stroke="none" />
+  </svg>
+)}

@@ -1,0 +1,151 @@
+---
+// Tally form embed — form ID 68A2b5
+const tallyFormId = '68A2b5';
+const tallySrc = `https://tally.so/embed/${tallyFormId}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`;
+---
+
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <header class="contact-header reveal">
+      <p class="eyebrow contact-eyebrow">Get in touch</p>
+      <h2 class="h-section contact-headline">
+        Tell us what you&rsquo;re <em class="contact-em">trying to build.</em>
+      </h2>
+      <p class="contact-sub on-dark">
+        Whether you have a defined RFP or a problem you&rsquo;re still scoping, we&rsquo;d like to hear about it.
+        Most conversations start with a 30-minute call.
+      </p>
+    </header>
+
+    <div class="contact-form-wrap reveal">
+      <iframe
+        data-tally-src={tallySrc}
+        loading="lazy"
+        width="100%"
+        height="540"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        title="Trishool Labs — start a conversation"
+        class="tally-frame"
+      ></iframe>
+    </div>
+
+    <p class="contact-aside reveal">
+      Or write directly: <a class="link-underline" href="mailto:hello@trishoollabs.com">hello@trishoollabs.com</a>
+    </p>
+  </div>
+
+  <script is:inline src="https://tally.so/widgets/embed.js" async></script>
+
+  <script is:inline>
+    // Fallback init — Tally embed.js sometimes needs explicit kick
+    (function () {
+      var d = document, w = 'https://tally.so/widgets/embed.js';
+      var v = function () {
+        if (typeof Tally !== 'undefined') {
+          Tally.loadEmbeds();
+        } else {
+          d.querySelectorAll('iframe[data-tally-src]:not([src])').forEach(function (e) {
+            e.src = e.dataset.tallySrc;
+          });
+        }
+      };
+      if (typeof Tally !== 'undefined') v();
+      else if (d.querySelector('script[src="' + w + '"]') == null) {
+        var s = d.createElement('script');
+        s.src = w; s.onload = v; s.onerror = v;
+        d.body.appendChild(s);
+      }
+    })();
+  </script>
+</section>
+
+<style>
+  .contact {
+    background: var(--color-indigo);
+    color: var(--color-cream);
+    padding: 160px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 0%, oklch(35% 0.08 50 / 0.18), transparent 60%);
+    pointer-events: none;
+  }
+
+  .contact-inner {
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .contact-header {
+    margin-bottom: 64px;
+  }
+
+  .contact-eyebrow {
+    margin-bottom: 24px;
+    color: var(--color-saffron);
+  }
+
+  .contact-headline {
+    color: var(--color-cream);
+    margin-bottom: 28px;
+  }
+
+  .contact-em {
+    font-style: italic;
+    color: var(--color-saffron);
+    font-weight: 400;
+  }
+
+  .contact-sub {
+    color: oklch(85% 0.015 70);
+    font-size: 1rem;
+    line-height: 1.65;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  .contact-form-wrap {
+    background: var(--color-cream);
+    border-radius: 4px;
+    padding: 32px 28px;
+    text-align: left;
+    box-shadow: 0 24px 48px -16px oklch(15% 0.06 264 / 0.6);
+  }
+
+  .tally-frame {
+    border: none;
+    width: 100%;
+    display: block;
+    background: transparent;
+  }
+
+  .contact-aside {
+    margin-top: 32px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: oklch(75% 0.025 70);
+  }
+
+  .contact-aside a {
+    color: var(--color-saffron);
+    text-decoration: none;
+  }
+
+  @media (max-width: 768px) {
+    .contact { padding: 80px 20px; }
+    .contact-header { margin-bottom: 40px; }
+    .contact-form-wrap { padding: 20px 16px; }
+  }
+</style>

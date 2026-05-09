@@ -1,0 +1,165 @@
+---
+import HeroIllustration from '../HeroIllustration.astro';
+import Nav from '../Nav.astro';
+---
+
+<section class="hero">
+  <Nav />
+
+  <div class="hero-inner">
+    <div class="hero-illustration-wrap reveal">
+      <HeroIllustration />
+    </div>
+
+    <div class="hero-text reveal">
+      <p class="eyebrow on-dark">Trishool Labs · AI Engineering</p>
+      <h1 class="h-hero on-dark">Research-grade AI<br /><em class="serif-italic">for industry that has to ship.</em></h1>
+      <p class="prose-lead on-dark hero-sub">
+        A focused practice of applied AI research, production engineering, and enterprise integration —
+        for organizations whose systems can&rsquo;t afford to fail.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">Start a conversation</a>
+        <a href="#approach" class="btn-secondary">See how we work →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-left tagline like superlocal's italic line -->
+  <div class="hero-meta">
+    <p>RESEARCH&nbsp;·&nbsp;ENGINEERING&nbsp;·&nbsp;INTEGRATION</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    background: var(--color-indigo);
+    color: var(--color-cream);
+    min-height: 100vh;
+    overflow: hidden;
+    padding: 120px 24px 80px;
+  }
+
+  /* Atmospheric gradient overlay — subtle warmth from the center */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 50%, oklch(35% 0.08 50 / 0.18), transparent 70%),
+      radial-gradient(ellipse 100% 60% at 50% -10%, oklch(40% 0.12 280 / 0.4), transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 36px;
+    padding-top: 12px;
+  }
+
+  .hero-illustration-wrap {
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+  }
+
+  .hero-text {
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .serif-italic {
+    font-style: italic;
+    color: var(--color-saffron);
+    font-weight: 400;
+  }
+
+  .h-hero {
+    color: var(--color-cream);
+  }
+
+  .hero-sub {
+    color: oklch(85% 0.015 70);
+    text-align: center;
+    max-width: 540px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 14px 22px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: all 240ms cubic-bezier(0.2, 0.6, 0.2, 1);
+  }
+
+  .btn-primary {
+    background: var(--color-saffron);
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-saffron-soft);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--color-cream);
+    border: 1px solid oklch(60% 0.04 60 / 0.5);
+    font-weight: 400;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--color-cream);
+    background: oklch(35% 0.04 60 / 0.2);
+  }
+
+  .hero-meta {
+    position: absolute;
+    bottom: 28px;
+    left: clamp(24px, 5vw, 80px);
+    z-index: 5;
+  }
+
+  .hero-meta p {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    color: var(--color-cream);
+    opacity: 0.6;
+  }
+
+  @media (max-width: 768px) {
+    .hero { padding: 100px 20px 64px; }
+    .hero-inner { gap: 36px; }
+    .hero-meta { display: none; }
+  }
+</style>

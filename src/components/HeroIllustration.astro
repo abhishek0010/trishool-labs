@@ -1,0 +1,145 @@
+---
+// Trishool Labs hero centerpiece — lotus + yantra burst + central trishool mark
+// Coordinates computed in frontmatter; rendered as deterministic inline SVG
+
+const cx = 400;
+const cy = 400;
+
+// Lotus petals — 8 large rounded shapes around the mandala
+const numPetals = 8;
+const petalAngles = Array.from({ length: numPetals }, (_, i) => (i * 360) / numPetals);
+
+// Inner ring of small mandala accents — 16 dots around the outer band
+const numAccents = 16;
+const accentAngles = Array.from({ length: numAccents }, (_, i) => (i * 360) / numAccents + 11.25);
+
+// Yantra burst — 36 thin radial spikes (saffron)
+const numSpikes = 36;
+const rInner = 138;
+const rOuter = 268;
+const spikeHalfWidth = 4.2;
+
+const spikes = Array.from({ length: numSpikes }, (_, i) => {
+  const angle = (i * 2 * Math.PI) / numSpikes;
+  const cos = Math.cos(angle);
+  const sin = Math.sin(angle);
+  const tipX = cx + rOuter * cos;
+  const tipY = cy + rOuter * sin;
+  const baseCx = cx + rInner * cos;
+  const baseCy = cy + rInner * sin;
+  const perpX = -sin;
+  const perpY = cos;
+  const b1x = baseCx + spikeHalfWidth * perpX;
+  const b1y = baseCy + spikeHalfWidth * perpY;
+  const b2x = baseCx - spikeHalfWidth * perpX;
+  const b2y = baseCy - spikeHalfWidth * perpY;
+  return `M ${b1x.toFixed(1)} ${b1y.toFixed(1)} L ${tipX.toFixed(1)} ${tipY.toFixed(1)} L ${b2x.toFixed(1)} ${b2y.toFixed(1)} Z`;
+});
+
+// Inner secondary spikes (alternating, shorter, deeper saffron) — 36 in between
+const innerSpikes = Array.from({ length: numSpikes }, (_, i) => {
+  const angle = ((i + 0.5) * 2 * Math.PI) / numSpikes;
+  const cos = Math.cos(angle);
+  const sin = Math.sin(angle);
+  const rOuterShort = 218;
+  const rInnerShort = 142;
+  const tipX = cx + rOuterShort * cos;
+  const tipY = cy + rOuterShort * sin;
+  const baseCx = cx + rInnerShort * cos;
+  const baseCy = cy + rInnerShort * sin;
+  const perpX = -sin;
+  const perpY = cos;
+  const b1x = baseCx + 2.5 * perpX;
+  const b1y = baseCy + 2.5 * perpY;
+  const b2x = baseCx - 2.5 * perpX;
+  const b2y = baseCy - 2.5 * perpY;
+  return `M ${b1x.toFixed(1)} ${b1y.toFixed(1)} L ${tipX.toFixed(1)} ${tipY.toFixed(1)} L ${b2x.toFixed(1)} ${b2y.toFixed(1)} Z`;
+});
+
+// Trishool mark transform: scale 64-unit mark up to ~150px, center at (400, 400)
+// 150/64 ≈ 2.34, so translate by (400 - 32*2.34, 400 - 32*2.34)
+const markScale = 2.34;
+const markOffset = 400 - 32 * markScale;
+---
+
+<svg
+  viewBox="0 0 800 800"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label="Trishool Labs centerpiece — lotus, yantra, trishool"
+  class="hero-illustration w-full h-full"
+>
+  <title>Trishool Labs</title>
+
+  <!-- Layer 1: Lotus petals (cream) -->
+  <g class="lotus-layer">
+    {petalAngles.map((angle) => (
+      <path
+        d="M 400 400 Q 332 220 400 76 Q 468 220 400 400 Z"
+        fill="var(--color-cream)"
+        transform={`rotate(${angle} 400 400)`}
+      />
+    ))}
+  </g>
+
+  <!-- Layer 2: Outer accent ring of small dots (clay) -->
+  <g class="accent-ring">
+    {accentAngles.map((angle) => {
+      const rad = (angle * Math.PI) / 180;
+      const x = cx + 320 * Math.cos(rad);
+      const y = cy + 320 * Math.sin(rad);
+      return <circle cx={x} cy={y} r="3" fill="var(--color-clay)" opacity="0.55" />;
+    })}
+  </g>
+
+  <!-- Layer 3: Central clay disc — frame for the burst -->
+  <circle cx="400" cy="400" r="158" fill="var(--color-clay)" />
+
+  <!-- Layer 4: Yantra burst — saffron spikes radiating outward -->
+  <g class="yantra-spin">
+    {/* Long spikes — primary radiating layer */}
+    {spikes.map((d) => (
+      <path d={d} fill="var(--color-saffron)" />
+    ))}
+    {/* Inner short spikes — alternating, deeper saffron */}
+    {innerSpikes.map((d) => (
+      <path d={d} fill="var(--color-saffron-soft)" opacity="0.85" />
+    ))}
+  </g>
+
+  <!-- Layer 5: Central cream core — holds the trishool mark -->
+  <circle cx="400" cy="400" r="128" fill="var(--color-cream)" />
+
+  <!-- Layer 6: Inner clay border ring (thin) -->
+  <circle cx="400" cy="400" r="128" fill="none" stroke="var(--color-clay)" stroke-width="2" opacity="0.25" />
+
+  <!-- Layer 7: Trishool circuit mark in deep ink -->
+  <g transform={`translate(${markOffset.toFixed(2)} ${markOffset.toFixed(2)}) scale(${markScale})`}>
+    <circle cx="8" cy="8" r="2.5" fill="var(--color-ink)" />
+    <circle cx="32" cy="4" r="2.5" fill="var(--color-ink)" />
+    <circle cx="56" cy="8" r="2.5" fill="var(--color-ink)" />
+    <path d="M 8 8 L 28 42" stroke="var(--color-ink)" stroke-width="3" fill="none" stroke-linecap="butt" stroke-miterlimit="2" />
+    <path d="M 32 4 V 42" stroke="var(--color-ink)" stroke-width="3" fill="none" stroke-linecap="butt" stroke-miterlimit="2" />
+    <path d="M 56 8 L 36 42" stroke="var(--color-ink)" stroke-width="3" fill="none" stroke-linecap="butt" stroke-miterlimit="2" />
+    <circle cx="32" cy="46" r="5" stroke="var(--color-ink)" stroke-width="2" fill="none" />
+    <circle cx="32" cy="46" r="2" fill="var(--color-ink)" />
+  </g>
+
+  <!-- Layer 8: Stem dropping below the mandala (cream line — anchors the composition vertically) -->
+  <line x1="400" y1="558" x2="400" y2="780" stroke="var(--color-cream)" stroke-width="2" opacity="0.45" />
+  <circle cx="400" cy="780" r="3" fill="var(--color-cream)" opacity="0.65" />
+</svg>
+
+<style>
+  .hero-illustration {
+    max-width: min(460px, 70vw);
+    aspect-ratio: 1;
+    height: auto;
+  }
+
+  @media (max-width: 900px) {
+    .hero-illustration {
+      max-width: min(360px, 80vw);
+    }
+  }
+</style>

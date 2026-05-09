@@ -1,0 +1,167 @@
+---
+const pillars = [
+  {
+    num: '01',
+    name: 'Research',
+    title: 'AI Research',
+    italics: 'Applied, not academic.',
+    body: "We pursue research questions on behalf of clients — model design, evaluation methods, novel architectures for problems that don't yet have textbook answers. The work is technical, reproducible, and aimed at production.",
+  },
+  {
+    num: '02',
+    name: 'Engineering',
+    title: 'AI Engineering',
+    italics: 'From notebook to runtime.',
+    body: "We turn research into systems you can run a business on. Inference at scale, MLOps, observability, latency budgets — the unglamorous work that separates a demo from a deployment.",
+  },
+  {
+    num: '03',
+    name: 'Integration',
+    title: 'Enterprise Integration',
+    italics: "AI doesn't arrive in greenfield.",
+    body: "We integrate models into the systems already running your operations — ERPs, manufacturing lines, data warehouses, legacy stacks — without breaking what works.",
+  },
+];
+---
+
+<section class="pillars" id="pillars">
+  <div class="pillars-inner">
+    <header class="pillars-header reveal">
+      <p class="eyebrow pillars-eyebrow">Three Disciplines · One Practice</p>
+      <h2 class="h-section pillars-headline">
+        We work where research meets <em class="pillars-em">the factory floor.</em>
+      </h2>
+    </header>
+
+    <div class="pillars-grid">
+      {pillars.map((p, i) => (
+        <article class="pillar reveal" style={`transition-delay: ${i * 120}ms`}>
+          <div class="pillar-numeral-block">
+            <div class="pillar-num h-numeral tabular">{p.num}</div>
+            <p class="pillar-name eyebrow pillar-eyebrow">{p.name}</p>
+          </div>
+
+          <div class="pillar-text">
+            <h3 class="pillar-title">{p.title}</h3>
+            <p class="pillar-italics">{p.italics}</p>
+            <p class="pillar-body">{p.body}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pillars {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    padding: 140px 24px;
+    position: relative;
+  }
+
+  .pillars-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .pillars-header {
+    margin-bottom: 96px;
+    max-width: 780px;
+  }
+
+  .pillars-eyebrow {
+    margin-bottom: 24px;
+    color: var(--color-saffron);
+  }
+
+  .pillars-headline {
+    color: var(--color-ink);
+  }
+
+  .pillars-em {
+    font-style: italic;
+    color: var(--color-clay);
+    font-weight: 400;
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 64px;
+  }
+
+  .pillar {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .pillar-numeral-block {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pillar-num {
+    color: var(--color-cream-warm);
+    line-height: 0.85;
+    user-select: none;
+  }
+
+  /* Outline-only numeral for visual interest — channels the editorial-poster vibe */
+  .pillar:nth-child(2) .pillar-num {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-clay);
+    text-stroke: 1.5px var(--color-clay);
+  }
+
+  .pillar:nth-child(3) .pillar-num {
+    color: var(--color-saffron);
+    opacity: 0.85;
+  }
+
+  .pillar-eyebrow {
+    color: var(--color-clay);
+    opacity: 0.65;
+  }
+
+  .pillar-text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px solid oklch(78% 0.02 60);
+    padding-top: 24px;
+  }
+
+  .pillar-title {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+
+  .pillar-italics {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--color-clay);
+    margin-top: -4px;
+  }
+
+  .pillar-body {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: oklch(35% 0.01 60);
+    max-width: 32ch;
+  }
+
+  @media (max-width: 900px) {
+    .pillars { padding: 80px 24px; }
+    .pillars-header { margin-bottom: 56px; }
+    .pillars-grid { grid-template-columns: 1fr; gap: 56px; }
+    .pillar { gap: 20px; }
+  }
+</style>
