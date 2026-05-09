@@ -59,9 +59,10 @@ Defined in `src/styles/global.css` via Tailwind v4 `@theme`. All colors in OKLCH
 
 ## Deployment
 
-Auto-deploys to GitHub Pages via `.github/workflows/deploy.yml` on every push to `main`.
+Auto-deploys to **Cloudflare Pages** on every push to `main` via the GitHub integration. No workflow file needed — Cloudflare's build runner detects Astro and runs `npm run build` against `dist/`.
 
-Custom domain: `trishoollabs.com` (via `public/CNAME`).
+- Production: `trishoollabs.com` (custom domain managed in the Cloudflare Pages project)
+- Preview: `https://trishool-labs.abhishekism0010.workers.dev` (Cloudflare-assigned subdomain)
 
 ## License
 
