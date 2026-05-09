@@ -7,13 +7,19 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
+    "preview": "npm run build && wrangler dev",
+    "astro": "astro",
+    "deploy": "npm run build && wrangler deploy",
+    "cf-typegen": "wrangler types"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "12",
     "@tailwindcss/vite": "^4.1.0",
     "astro": "^5.13.0",
     "motion": "^12.0.0",
     "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.90.0"
   }
 }
